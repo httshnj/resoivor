@@ -1,0 +1,5 @@
+gain
+bias
+traindata
+testdata
+learning_rate
