@@ -19,10 +19,10 @@ dataset_root=r'dataset'
 gain=1e-3
 bias=16e-3
 
-extract_num_normal_train  =1000      #正常データを100個用意
-extract_num_abnormal_train=300      #異常データを100個用意
-extract_num_normal_test=  250       #正常データを250個用意
-extract_num_abnormal_test=400       #異常データを250個用意
+extract_num_normal_train   = 1000      #正常訓練データ
+extract_num_abnormal_train = 300       #異常訓練データ
+extract_num_normal_test    = 1000      #正常テストデータ
+extract_num_abnormal_test  = 300       #異常テストデータ
 
 num_train=extract_num_normal_train + extract_num_abnormal_train
 num_test =extract_num_normal_test  + extract_num_abnormal_test

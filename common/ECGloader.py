@@ -10,8 +10,8 @@ def load_ecg_dataset(root_path,gain, bias):
     train_x_path = os.path.join(root_path, 'preprocessed', 'train', 'X.npy')
     train_y_path = os.path.join(root_path, 'preprocessed', 'train', 'y.npy')
 
-    test_x_path = os.path.join(root_path, 'preprocessed', 'train', 'X.npy')
-    test_y_path = os.path.join(root_path, 'preprocessed', 'train', 'y.npy')
+    test_x_path = os.path.join(root_path, 'preprocessed', 'test', 'X.npy')
+    test_y_path = os.path.join(root_path, 'preprocessed', 'test', 'y.npy')
 
     
     # データのロード
@@ -30,22 +30,22 @@ def load_ecg_dataset(root_path,gain, bias):
 
 
 #npファイルから指定したデータ分だけ抽出し、シャッフル→結合
-def data_extraction(x_train,y_train,extract_num_normal,extract_num_abnormal):
-    idx_0_train = np.where(y_train == 0)[0]#[0,2,4,5,6,8...] (43395,)
-    idx_1_train = np.where(y_train == 1)[0]#[1,3,7,9,10,11...] (3743,)
+def data_extraction(x,y,ex_a_num ,ex_b_num):
+    idx_0 = np.where(y == 0)[0]#[0,2,4,5,6,8...] (43395,)
+    idx_1 = np.where(y == 1)[0]#[1,3,7,9,10,11...] (3743,)
 
-    np.random.seed(1)
+    rng = np.random.default_rng(seed=1)  # ローカルなGeneratorを使う
 
-    sample_idx_0_train = np.random.choice(idx_0_train, extract_num_normal, replace=False)#正常
-    sample_idx_1_train = np.random.choice(idx_1_train, extract_num_abnormal, replace=False)#異常
+    sample_idx_0 = rng.choice(idx_0, ex_a_num, replace=False)#正常
+    sample_idx_1 = rng.choice(idx_1, ex_b_num, replace=False)#異常
     
-    final_indices_train = np.concatenate([sample_idx_0_train, sample_idx_1_train])#結合
-    np.random.shuffle(final_indices_train) #シャッフル
+    final_indices_train = np.concatenate([sample_idx_0, sample_idx_1])#結合
+    rng.shuffle(final_indices_train) #シャッフル
 
-    x_sampled_train = x_train[final_indices_train]
-    y_sampled_train = y_train[final_indices_train]
+    x_sampled = x[final_indices_train]
+    y_sampled = y[final_indices_train]
     
-    return x_sampled_train,y_sampled_train
+    return x_sampled, y_sampled
     
 
 
